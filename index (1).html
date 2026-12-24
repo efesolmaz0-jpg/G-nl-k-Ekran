@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Günlük Ekran</title>
+<style>
+:root{--bg:#eceef6;--kart:#fff;--yazi:#171933;--soluk:#5d6180;--cizgi:#d5d8e8;--bant:#24205c;--oyun:#6b3fd4;--film:#c22f5b;--teknoloji:#0a7d8c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#141526;--kart:#1f2138;--yazi:#eef0f7;--soluk:#a3a7c4;--cizgi:#363a5c;--bant:#2c2768;--oyun:#b597ff;--film:#ff8aab;--teknoloji:#5fd0de;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--yazi);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--bant);color:#fff;padding:36px 16px 24px}
+header div,nav,main,.alt{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(2.4rem,8vw,4rem);line-height:1;margin:0 0 20px;letter-spacing:-.04em}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+button,input{font:inherit;color:inherit;background:none;border:1px solid var(--cizgi);border-radius:99px;padding:7px 18px;cursor:pointer}
+header button,header input{border-color:#ffffff66;color:#fff}
+header button[aria-pressed=true]{background:#fff;color:#24205c}
+input{flex:1;min-width:160px;cursor:text}input::placeholder{color:#ffffffb0}
+main,.alt{padding:0 16px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+h2{grid-column:1/-1;font-size:1.15rem;margin:22px 0 0}
+article{display:flex;flex-direction:column;gap:10px;background:var(--kart);border-top:5px solid var(--renk);border-radius:12px;padding:14px 16px}
+.oyun{--renk:var(--oyun)}.film{--renk:var(--film)}.teknoloji{--renk:var(--teknoloji)}
+span{color:var(--renk);font-weight:700;font-size:.85rem}
+a{color:inherit;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+small{color:var(--soluk);margin-top:auto}
+.alt{margin-top:24px;margin-bottom:32px}
+</style>
+</head>
+<body>
+<header><div><h1>Günlük Ekran</h1>
+<nav>
+  <button data-k="" aria-pressed="true">Tümü</button>
+  <button data-k="oyun">Oyun</button>
+  <button data-k="film">Film</button>
+  <button data-k="teknoloji">Teknoloji</button>
+  <input id="ara" type="search" placeholder="Arşivde ara" aria-label="Arşivde ara">
+</nav></div></header>
+<main id="liste">Haberler yükleniyor…</main>
+<p class="alt"><button id="daha" hidden>Daha eski haberleri göster</button></p>
+<script>
+let haberler=[], kategori="", sinir=40;
+const $=s=>document.querySelector(s);
+function ekle(ust,etiket,metin){const e=document.createElement(etiket);e.textContent=metin;ust.append(e);return e}
+function ciz(){
+  const ara=$("#ara").value.toLocaleLowerCase("tr");
+  const secilen=haberler.filter(h=>(!kategori||h.kategori===kategori)&&h.baslik.toLocaleLowerCase("tr").includes(ara));
+  const liste=$("#liste"); liste.textContent=""; let gun="";
+  for(const h of secilen.slice(0,sinir)){
+    const g=new Date(h.tarih).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long"});
+    if(g!==gun) ekle(liste,"h2",gun=g);
+    const a=ekle(liste,"article",""); a.className=h.kategori;
+    ekle(a,"span",{oyun:"Oyun",film:"Film",teknoloji:"Teknoloji"}[h.kategori]);
+    const l=ekle(a,"a",h.baslik); l.href=h.link; l.target="_blank"; l.rel="noopener";
+    ekle(a,"small",h.kaynak);
+  }
+  if(!secilen.length) liste.textContent=haberler.length?"Bu aramaya uyan haber yok.":"Arşiv henüz boş. İlk güncellemeyi çalıştır.";
+  $("#daha").hidden=secilen.length<=sinir;
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  kategori=b.dataset.k; sinir=40;
+  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  ciz();
+});
+$("#ara").oninput=()=>{sinir=40;ciz()};
+$("#daha").onclick=()=>{sinir+=40;ciz()};
+fetch("haberler.json",{cache:"no-store"}).then(r=>r.json()).then(v=>{haberler=v;ciz()})
+  .catch(()=>$("#liste").textContent="haberler.json okunamadı. Sayfayı bir sunucu üzerinden aç.");
+</script>
+</body>
+</html>
