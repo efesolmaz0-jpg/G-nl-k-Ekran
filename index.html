@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Günlük Ekran</title>
 <style>
-:root{--bg:#eceef6;--kart:#fff;--yazi:#171933;--soluk:#5d6180;--cizgi:#d5d8e8;--bant:#24205c;--oyun:#6b3fd4;--film:#c22f5b;--teknoloji:#0a7d8c;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#141526;--kart:#1f2138;--yazi:#eef0f7;--soluk:#a3a7c4;--cizgi:#363a5c;--bant:#2c2768;--oyun:#b597ff;--film:#ff8aab;--teknoloji:#5fd0de;color-scheme:dark}}
+:root{--bg:#eceef6;--kart:#fff;--yazi:#171933;--soluk:#5d6180;--cizgi:#d5d8e8;--bant:#24205c;--oyun:#6b3fd4;--film:#c22f5b;--teknoloji:#0a7d8c;--spor:#2c7a3f;--motor:#c4500a;--dovus:#b3261e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#141526;--kart:#1f2138;--yazi:#eef0f7;--soluk:#a3a7c4;--cizgi:#363a5c;--bant:#2c2768;--oyun:#b597ff;--film:#ff8aab;--teknoloji:#5fd0de;--spor:#73d68a;--motor:#ffa05c;--dovus:#ff7b72;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--yazi);font:16px/1.5 system-ui,sans-serif}
 header{background:var(--bant);color:#fff;padding:36px 16px 24px}
@@ -21,7 +21,7 @@ main,.alt{padding:0 16px}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 h2{grid-column:1/-1;font-size:1.15rem;margin:22px 0 0}
 article{display:flex;flex-direction:column;gap:10px;background:var(--kart);border-top:5px solid var(--renk);border-radius:12px;padding:14px 16px}
-.oyun{--renk:var(--oyun)}.film{--renk:var(--film)}.teknoloji{--renk:var(--teknoloji)}
+.oyun{--renk:var(--oyun)}.film{--renk:var(--film)}.teknoloji{--renk:var(--teknoloji)}.spor{--renk:var(--spor)}.motor{--renk:var(--motor)}.dovus{--renk:var(--dovus)}
 span{color:var(--renk);font-weight:700;font-size:.85rem}
 a{color:inherit;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
 small{color:var(--soluk);margin-top:auto}
@@ -35,6 +35,9 @@ small{color:var(--soluk);margin-top:auto}
   <button data-k="oyun">Oyun</button>
   <button data-k="film">Film</button>
   <button data-k="teknoloji">Teknoloji</button>
+  <button data-k="spor">Spor</button>
+  <button data-k="motor">Motor Sporları</button>
+  <button data-k="dovus">Dövüş Sporları</button>
   <input id="ara" type="search" placeholder="Arşivde ara" aria-label="Arşivde ara">
 </nav></div></header>
 <main id="liste">Haberler yükleniyor…</main>
@@ -51,7 +54,7 @@ function ciz(){
     const g=new Date(h.tarih).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long"});
     if(g!==gun) ekle(liste,"h2",gun=g);
     const a=ekle(liste,"article",""); a.className=h.kategori;
-    ekle(a,"span",{oyun:"Oyun",film:"Film",teknoloji:"Teknoloji"}[h.kategori]);
+    ekle(a,"span",{oyun:"Oyun",film:"Film",teknoloji:"Teknoloji",spor:"Spor",motor:"Motor Sporları",dovus:"Dövüş Sporları"}[h.kategori]);
     const l=ekle(a,"a",h.baslik); l.href=h.link; l.target="_blank"; l.rel="noopener";
     ekle(a,"small",h.kaynak);
   }
