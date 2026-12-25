@@ -15,7 +15,7 @@ ARAMALAR = [
     ("film", "movies cinema", 8, "en"),
     ("teknoloji", 'electronics engineering OR robotics OR semiconductor', 10, "en"),
     ("teknoloji", "technology", 4, "en"),
-    ("spor", "football OR basketball OR tennis OR volleyball", 15, "en"),
+    ("spor", 'soccer OR "Premier League" OR "Champions League" OR "La Liga" OR basketball OR tennis OR volleyball -NFL -"American football" -quarterback', 15, "en"),
     ("spor", "spor futbol OR basketbol OR voleybol", 6),
     ("dovus", 'UFC OR MMA OR boxing OR kickboxing', 15, "en"),
     ("dovus", 'UFC OR boks OR "kick boks" OR güreş', 6),
