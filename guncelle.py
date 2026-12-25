@@ -21,9 +21,33 @@ ARAMALAR = [
     ("dovus", 'UFC OR boks OR "kick boks" OR güreş', 6),
     ("motor", 'Formula 1 OR MotoGP OR WRC OR WEC OR motorsport', 15, "en"),
     ("motor", 'Formula 1 OR MotoGP OR "motor sporları" OR ralli', 6),
+    # Spor gazeteleri: her birinden ayrı ayrı
+    ("spor", "site:nytimes.com/athletic", 6, "en"),
+    ("spor", "site:marca.com", 3, "es"),
+    ("spor", "site:as.com", 3, "es"),
+    ("spor", "site:gazzetta.it", 3, "it"),
+    ("spor", "site:corrieredellosport.it", 3, "it"),
+    ("spor", "site:lequipe.fr", 3, "fr"),
+    ("spor", "site:dailysport.co.uk", 3, "en"),
+    ("spor", "site:kicker.de", 3, "de"),
+    ("spor", "site:abola.pt", 3, "pt"),
+    ("spor", "site:ole.com.ar", 3, "ar"),
+    ("spor", "site:tokyo-sports.co.jp", 3, "ja"),
+    ("spor", "site:titan24.com", 3, "zh"),
 ]
 
-BOLGE = {"tr": "&hl=tr&gl=TR&ceid=TR:tr", "en": "&hl=en-US&gl=US&ceid=US:en"}
+BOLGE = {
+    "tr": "&hl=tr&gl=TR&ceid=TR:tr",
+    "en": "&hl=en-US&gl=US&ceid=US:en",
+    "es": "&hl=es&gl=ES&ceid=ES:es",
+    "it": "&hl=it&gl=IT&ceid=IT:it",
+    "fr": "&hl=fr&gl=FR&ceid=FR:fr",
+    "de": "&hl=de&gl=DE&ceid=DE:de",
+    "pt": "&hl=pt-PT&gl=PT&ceid=PT:pt-150",
+    "ar": "&hl=es-419&gl=AR&ceid=AR:es-419",
+    "ja": "&hl=ja&gl=JP&ceid=JP:ja",
+    "zh": "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+}
 
 def cek(sorgu, dil):
     url = ("https://news.google.com/rss/search?q="
