@@ -16,7 +16,6 @@ ARAMALAR = [
     ("teknoloji", 'electronics engineering OR robotics OR semiconductor', 10, "en"),
     ("teknoloji", "technology", 4, "en"),
     ("spor", 'soccer OR "Premier League" OR "Champions League" OR "La Liga" OR basketball OR tennis OR volleyball -NFL -"American football" -quarterback', 15, "en"),
-    ("spor", "spor futbol OR basketbol OR voleybol", 6),
     ("dovus", 'UFC OR MMA OR boxing OR kickboxing', 15, "en"),
     ("dovus", 'UFC OR boks OR "kick boks" OR güreş', 6),
     ("motor", 'Formula 1 OR MotoGP OR WRC OR WEC OR motorsport', 15, "en"),
@@ -35,6 +34,10 @@ ARAMALAR = [
     ("spor", "site:tokyo-sports.co.jp", 3, "ja"),
     ("spor", "site:titan24.com", 3, "zh"),
 ]
+
+# Türkçe teknoloji haberleri yalnızca bu sitelerden alınır
+GUVENILIR = ["aa.com.tr", "trthaber.com", "ntv.com.tr", "hurriyet.com.tr", "webtekno.com",
+             "shiftdelete.net", "donanimhaber.com", "chip.com.tr", "log.com.tr", "webrazzi.com"]
 
 BOLGE = {
     "tr": "&hl=tr&gl=TR&ceid=TR:tr",
@@ -65,6 +68,9 @@ except FileNotFoundError:
 gorulen = {h["baslik"] for h in arsiv}
 eklenen = basarili = 0
 for kategori, sorgu, adet, *dil in ARAMALAR:
+    turk_teknoloji = kategori == "teknoloji" and not dil
+    if turk_teknoloji:
+        sorgu = "(" + sorgu + ") (" + " OR ".join("site:" + d for d in GUVENILIR) + ")"
     try:
         ogeler = cek(sorgu, dil[0] if dil else "tr")
         basarili += 1
@@ -73,6 +79,11 @@ for kategori, sorgu, adet, *dil in ARAMALAR:
         continue
     yeni = 0
     for o in ogeler:
+        if turk_teknoloji:
+            kaynak = o.find("source")
+            adres = urllib.parse.urlparse(kaynak.get("url", "") if kaynak is not None else "").hostname or ""
+            if not any(adres == d or adres.endswith("." + d) for d in GUVENILIR):
+                continue
         baslik = o.findtext("title", "")
         if not baslik or baslik in gorulen or yeni >= adet:
             continue
